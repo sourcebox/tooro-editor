@@ -15,16 +15,18 @@ jobs:
       PROJECT_NAME: ${{ github.event.repository.name }}
 
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v7
+
+    - uses: cargo-bins/cargo-binstall@main
 
     - name: Install cargo-bundle
-      run: cargo install cargo-bundle
+      run: cargo binstall cargo-bundle
 
     - name: Build DMG
       run: ./build-mac-bundle.sh
 
     - name: Archive DMG
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: ${{ env.PROJECT_NAME }}-aarch64.dmg
         path: target/release/bundle/osx/*.dmg
